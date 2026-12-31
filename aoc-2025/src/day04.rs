@@ -4,7 +4,7 @@ use aoc_lib::parser::Parser;
 use aoc_lib::solution::Solution;
 
 #[derive(PartialEq, Eq, Copy, Clone)]
-pub enum Square {
+pub(crate) enum Square {
     Blank,
     Paper,
 }
@@ -22,7 +22,7 @@ fn get_accessible_paper_positions(grid: &Grid<Square>) -> impl Iterator<Item = G
     })
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Grid<Square>;

@@ -5,7 +5,7 @@ use aoc_lib::solution::Solution;
 
 type IdType = u64;
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = (Vec<Range<IdType>>, Vec<IdType>);

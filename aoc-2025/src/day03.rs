@@ -31,7 +31,7 @@ fn sum_of_largest_joltages(digit_lines: &Vec<Vec<u32>>, num_batteries: usize) ->
     sum
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Vec<Vec<u32>>;

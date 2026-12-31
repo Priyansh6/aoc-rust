@@ -11,12 +11,12 @@ enum Direction {
     Right,
 }
 
-pub struct DialAction {
+pub(crate) struct DialAction {
     direction: Direction,
     distance: i32,
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Vec<DialAction>;

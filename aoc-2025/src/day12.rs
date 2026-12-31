@@ -9,7 +9,7 @@ use aoc_lib::solution::Solution;
 use aoc_lib::{char_match, parser};
 use itertools::Itertools;
 
-pub const SHAPE_LENGTH: usize = 3;
+pub(crate) const SHAPE_LENGTH: usize = 3;
 
 struct ShapePermutation {
     mask: u32,
@@ -243,7 +243,7 @@ fn can_fit_shapes(
     )
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = (Vec<Vec<Vec<bool>>>, Vec<((usize, usize), Vec<u32>)>);

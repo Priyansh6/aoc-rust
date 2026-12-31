@@ -108,7 +108,7 @@ fn min_presses_for_joltages_helper(
     min_cost
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Vec<(Vec<bool>, Vec<Vec<usize>>, Vec<i64>)>;

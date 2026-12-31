@@ -5,9 +5,9 @@ use aoc_lib::solution::Solution;
 use aoc_lib::union_find::UnionFind;
 use itertools::Itertools;
 
-pub const NUM_CONNECTIONS_PART_1: usize = 1000;
+pub(crate) const NUM_CONNECTIONS_PART_1: usize = 1000;
 
-pub struct Sol<const NUM_CONNECTIONS: usize>;
+pub(crate) struct Sol<const NUM_CONNECTIONS: usize>;
 
 impl<const NUM_CONNECTIONS: usize> Solution for Sol<NUM_CONNECTIONS> {
     type Parsed = Vec<Point3<f64>>;

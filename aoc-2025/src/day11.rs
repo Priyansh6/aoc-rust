@@ -26,7 +26,7 @@ fn construct_graph_and_index_map(
     (graph, node_to_index)
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Vec<(String, Vec<String>)>;

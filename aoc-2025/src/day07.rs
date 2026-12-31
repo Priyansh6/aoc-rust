@@ -6,7 +6,7 @@ use aoc_lib::parser::Parser;
 use aoc_lib::solution::Solution;
 
 #[derive(PartialEq, Eq, Copy, Clone)]
-pub enum Square {
+pub(crate) enum Square {
     Blank,
     Source,
     Splitter,
@@ -71,7 +71,7 @@ fn move_beam_down_part2(
     }
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Grid<Square>;

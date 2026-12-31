@@ -16,7 +16,7 @@ fn can_split_into_n_sized_equal_chunks(id: IdType, n: u32) -> bool {
     .all_equal()
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Vec<Range<IdType>>;

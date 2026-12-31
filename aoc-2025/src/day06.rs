@@ -3,7 +3,7 @@ use aoc_lib::solution::Solution;
 use aoc_lib::{algebra, char_match, parser};
 use itertools::Itertools;
 
-pub enum Operator {
+pub(crate) enum Operator {
     Add,
     Multiply,
 }
@@ -19,7 +19,7 @@ fn calculate_sum(operators: &[Operator], num_groups: &[Vec<u64>]) -> u64 {
         .sum()
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = (Vec<String>, Vec<Operator>);

@@ -75,7 +75,7 @@ fn is_in_loop(x: f64, y: f64, horizontal_walls: &[Wall]) -> bool {
         == 1
 }
 
-pub struct Sol;
+pub(crate) struct Sol;
 
 impl Solution for Sol {
     type Parsed = Vec<RedTile>;
