@@ -13,8 +13,8 @@ pub trait StrParser: for<'a> Parser<&'a str> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{Parser, StrParser};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{Parser, StrParser};
     /// let p = parser::from_str::<u32>.lines();
     /// assert_eq!(p.parse("1\n2\n3"), Ok(vec![1, 2, 3]));
     /// ```
@@ -32,8 +32,8 @@ pub trait StrParser: for<'a> Parser<&'a str> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{Parser, StrParser};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{Parser, StrParser};
     /// let p = parser::from_str::<u32>.split(",");
     /// assert_eq!(p.parse("1,2,3"), Ok(vec![1, 2, 3]));
     /// ```
@@ -55,8 +55,8 @@ pub trait StrParser: for<'a> Parser<&'a str> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{Parser, StrParser};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{Parser, StrParser};
     /// let p = parser::from_str::<u32>.split_whitespace();
     /// assert_eq!(p.parse("1  2\t3"), Ok(vec![1, 2, 3]));
     /// ```
@@ -75,8 +75,8 @@ pub trait StrParser: for<'a> Parser<&'a str> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{Parser, StrParser};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{Parser, StrParser};
     /// let p = parser::from_str::<u32>.split_array::<3>(",");
     /// assert_eq!(p.parse("1,2,3"), Ok([1, 2, 3]));
     /// assert!(p.parse("1,2").is_err());     // too few
@@ -100,8 +100,8 @@ pub trait StrParser: for<'a> Parser<&'a str> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{Parser, StrParser};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{Parser, StrParser};
     /// let p = parser::from_str::<u32>.wrapped("[", "]");
     /// assert_eq!(p.parse("[42]"), Ok(42));
     /// assert!(p.parse("42").is_err());
@@ -255,8 +255,8 @@ where
 ///
 /// # Example
 /// ```
-/// # use aoc_lib::utils::parser;
-/// # use aoc_lib::utils::parser::Parser;
+/// # use aoc_lib::parser;
+/// # use aoc_lib::parser::Parser;
 /// let p = parser::split_pair(parser::from_str::<u32>, parser::from_str::<u32>, "-");
 /// assert_eq!(p.parse("10-20"), Ok((10, 20)));
 /// ```
@@ -286,8 +286,8 @@ pub fn split_pair<T, U>(
 ///
 /// # Example
 /// ```
-/// # use aoc_lib::utils::parser;
-/// # use aoc_lib::utils::parser::Parser;
+/// # use aoc_lib::parser;
+/// # use aoc_lib::parser::Parser;
 /// let p = parser::uncons(parser::digit::<10>, parser::from_str::<u32>);
 /// assert_eq!(p.parse("142"), Ok((1, 42)));
 /// ```
@@ -311,8 +311,8 @@ pub fn uncons<T, U>(
 ///
 /// # Example
 /// ```
-/// # use aoc_lib::utils::parser;
-/// # use aoc_lib::utils::parser::Parser;
+/// # use aoc_lib::parser;
+/// # use aoc_lib::parser::Parser;
 /// let p = parser::lsplit_once(parser::as_string, parser::as_string, "/");
 /// assert_eq!(p.parse("a/b/c"), Ok(("a".to_string(), "b/c".to_string())));
 /// ```
@@ -334,8 +334,8 @@ pub fn lsplit_once<T, U>(
 ///
 /// # Example
 /// ```
-/// # use aoc_lib::utils::parser;
-/// # use aoc_lib::utils::parser::Parser;
+/// # use aoc_lib::parser;
+/// # use aoc_lib::parser::Parser;
 /// let p = parser::rsplit_once(parser::as_string, parser::as_string, "/");
 /// assert_eq!(p.parse("a/b/c"), Ok(("a/b".to_string(), "c".to_string())));
 /// ```

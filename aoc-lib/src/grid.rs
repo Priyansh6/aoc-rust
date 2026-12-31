@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 use std::fmt;
 use std::fmt::{Debug, Formatter};
 use std::ops::{Index, IndexMut};

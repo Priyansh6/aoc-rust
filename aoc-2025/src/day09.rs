@@ -1,4 +1,7 @@
-#![allow(clippy::cast_precision_loss)]
+#![expect(
+    clippy::cast_precision_loss,
+    reason = "puzzle coordinates fit within f64 exact integer range (2^53)"
+)]
 
 use std::cmp;
 use std::cmp::PartialEq;

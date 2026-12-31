@@ -2,9 +2,30 @@
 members = ["aoc-lib", "aoc-2025", "runner"]
 resolver = "3"
 
+[workspace.lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+missing_debug_implementations = "warn"
+
 [workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+print_stderr = "warn"
+needless_pass_by_value = "warn"
+clone_on_ref_ptr = "warn"
+redundant_type_annotations = "warn"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
 

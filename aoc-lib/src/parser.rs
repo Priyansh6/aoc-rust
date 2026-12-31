@@ -1,5 +1,3 @@
-#![allow(dead_code)]
-
 mod char_parser;
 mod error;
 mod str_parser;
@@ -33,8 +31,8 @@ pub trait Parser<I> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::Parser;
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::Parser;
     /// let p = parser::from_str::<u32>.map(|n| n * 2);
     /// assert_eq!(p.parse("21"), Ok(42));
     /// ```
@@ -54,8 +52,8 @@ pub trait Parser<I> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{Parser, ParseError};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{Parser, ParseError};
     /// let positive = parser::from_str::<i32>.and_then(|n| {
     ///     if n > 0 { Ok(n) } else { Err(ParseError::Other("expected positive".into())) }
     /// });
@@ -78,8 +76,8 @@ pub trait Parser<I> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::Parser;
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::Parser;
     /// let p = parser::from_str::<u32>.into_each();
     /// assert_eq!(p.parse(vec!["1", "2", "3"]), Ok(vec![1, 2, 3]));
     /// ```
@@ -206,7 +204,7 @@ pub const fn unit(_s: &str) -> Result<(), ParseError> {
 ///
 /// # Example
 /// ```
-/// # use aoc_lib::utils::parser;
+/// # use aoc_lib::parser;
 /// assert_eq!(parser::from_str::<u32>("42"), Ok(42));
 /// assert!(parser::from_str::<u32>("abc").is_err());
 /// ```
@@ -225,7 +223,7 @@ where
 ///
 /// # Example
 /// ```
-/// # use aoc_lib::utils::parser;
+/// # use aoc_lib::parser;
 /// assert_eq!(parser::digit::<10>('7'), Ok(7));
 /// assert_eq!(parser::digit::<16>('f'), Ok(15));
 /// assert!(parser::digit::<10>('z').is_err());

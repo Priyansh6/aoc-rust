@@ -1,4 +1,7 @@
-#![allow(clippy::cast_possible_truncation)]
+#![expect(
+    clippy::cast_possible_truncation,
+    reason = "shape dimensions and grid sizes fit well within u32"
+)]
 
 use aoc_lib::grid::{Grid, GridPosition};
 use aoc_lib::parser::{CharParser, Parser, StrParser};

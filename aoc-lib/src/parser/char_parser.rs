@@ -13,8 +13,8 @@ pub trait CharParser: Parser<char> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{CharParser, Parser};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{CharParser, Parser};
     /// let p = parser::digit::<10>.single_char();
     /// assert_eq!(p.parse("7"), Ok(7));
     /// assert!(p.parse("42").is_err()); // more than one char
@@ -33,8 +33,8 @@ pub trait CharParser: Parser<char> {
     ///
     /// # Example
     /// ```
-    /// # use aoc_lib::utils::parser;
-    /// # use aoc_lib::utils::parser::{CharParser, Parser};
+    /// # use aoc_lib::parser;
+    /// # use aoc_lib::parser::{CharParser, Parser};
     /// let p = parser::digit::<10>.chars();
     /// assert_eq!(p.parse("123"), Ok(vec![1, 2, 3]));
     /// assert!(p.parse("12x").is_err());
@@ -130,7 +130,7 @@ impl<P: Parser<char>> Parser<&str> for Chars<P> {
 /// The resulting closure implements [`CharParser`], so it can be composed further:
 /// ```
 /// # use aoc_lib::char_match;
-/// # use aoc_lib::utils::parser::{CharParser, Parser};
+/// # use aoc_lib::parser::{CharParser, Parser};
 /// let p = char_match!('0' => false, '1' => true).chars();
 /// assert_eq!(p.parse("0110"), Ok(vec![false, true, true, false]));
 /// ```
