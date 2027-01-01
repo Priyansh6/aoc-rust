@@ -124,7 +124,7 @@ fn download_day(
         .header("Cookie", format!("session={session}"))
         .header(
             "User-Agent",
-            "github.com/yourname/aoc-runner by you@example.com",
+            "https://github.com/Priyansh6/aoc-rust by @Priyansh6",
         )
         .call()
         .map_err(|e| format!("Day {day:02}: request error — {e}"))?;
