@@ -7,7 +7,7 @@ edition = "2024"
 aoc-lib = { path = "../aoc-lib" }
 aoc-2025 = { path = "../aoc-2025" }
 clap = { version = "4.6", features = ["derive"] }
-reqwest = { version = "0.13", features = ["blocking"] }
+ureq = "3"
 
 [lints]
 workspace = true

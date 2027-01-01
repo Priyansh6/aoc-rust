@@ -4,7 +4,7 @@ use std::process::ExitCode;
 use aoc_2025::AOCYear2025;
 use aoc_lib::year::AOCYear;
 use clap::{Parser, Subcommand};
-use reqwest::blocking::Client;
+use ureq::Agent;
 
 #[derive(Parser)]
 #[command(name = "aoc", about = "Advent of Code runner")]
@@ -94,7 +94,7 @@ fn read_input(year: u32, day: u8) -> Result<String, String> {
 fn download(year: u32, session: &str) -> Result<(), String> {
     let num_days = get_year(year)?.num_days();
 
-    let client = Client::new();
+    let agent = Agent::new_with_defaults();
     std::fs::create_dir_all(input_dir(year))
         .map_err(|e| format!("Failed to create input directory: {e}"))?;
 
@@ -104,7 +104,7 @@ fn download(year: u32, session: &str) -> Result<(), String> {
             println!("Day {day:02}: already exists, skipping");
             continue;
         }
-        if let Err(err) = download_day(&client, session, year, day, &path) {
+        if let Err(err) = download_day(&agent, session, year, day, &path) {
             eprintln!("{err}");
         }
     }
@@ -112,32 +112,26 @@ fn download(year: u32, session: &str) -> Result<(), String> {
 }
 
 fn download_day(
-    client: &Client,
+    agent: &Agent,
     session: &str,
     year: u32,
     day: u8,
     path: &Path,
 ) -> Result<(), String> {
     let url = format!("https://adventofcode.com/{year}/day/{day}/input");
-    let response = client
+    let mut response = agent
         .get(&url)
         .header("Cookie", format!("session={session}"))
         .header(
             "User-Agent",
             "github.com/yourname/aoc-runner by you@example.com",
         )
-        .send()
+        .call()
         .map_err(|e| format!("Day {day:02}: request error — {e}"))?;
 
-    if !response.status().is_success() {
-        return Err(format!(
-            "Day {day:02}: failed with status {}",
-            response.status()
-        ));
-    }
-
     let text = response
-        .text()
+        .body_mut()
+        .read_to_string()
         .map_err(|e| format!("Day {day:02}: failed to read response body: {e}"))?;
     std::fs::write(path, text)
         .map_err(|e| format!("Day {day:02}: failed to write input file: {e}"))?;
