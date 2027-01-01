@@ -4,7 +4,7 @@
     "prefix": "aocday",
     "description": "Scaffold an Advent of Code Solution and test module",
     "body": [
-      "use aoc_lib::parser::{self, Parser, StrParser};",
+      "use aoc_lib::parser::Parser;",
       "use aoc_lib::solution::Solution;",
       "",
       "pub(crate) struct Sol;",
