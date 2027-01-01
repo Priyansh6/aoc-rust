@@ -6,6 +6,7 @@ edition.workspace = true
 [dependencies]
 aoc-lib = { path = "../aoc-lib" }
 aoc-2025 = { path = "../aoc-2025" }
+aoc-2026 = { path = "../aoc-2026" }
 clap = { version = "4.6", features = ["derive"] }
 ureq = "3"
 

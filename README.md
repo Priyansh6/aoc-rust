@@ -110,3 +110,7 @@ impl Solution for Sol {
 ```
 
 2. Register the module and day in `aoc-2025/src/lib.rs`.
+
+## AI Usage
+
+AI tools were used primarily to generate docstrings and as a learning aid for Rust idioms, tooling, and workspace setup. As this is a hobby project, the puzzle solutions themselves and the shared utilities/data structures in `aoc-lib` are almost entirely handwritten.

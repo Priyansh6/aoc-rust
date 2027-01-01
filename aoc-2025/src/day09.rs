@@ -91,8 +91,8 @@ impl Solution for Sol {
         Some(
             tiles
                 .iter()
-                .tuple_combinations()
-                .map(|(t1, t2)| t1.inclusive_rect_area(t2))
+                .array_combinations()
+                .map(|[t1, t2]| t1.inclusive_rect_area(t2))
                 .max()
                 .unwrap()
                 .to_string(),
@@ -107,7 +107,7 @@ impl Solution for Sol {
             .partition(|wall| wall.orientation == Orientation::Horizontal);
 
         let mut max_area = 0;
-        for (t1, t2) in tiles.iter().tuple_combinations() {
+        for [t1, t2] in tiles.iter().array_combinations() {
             if t1.x() == t2.x() {
                 max_area = cmp::max(max_area, t1.y().abs_diff(t2.y()));
                 continue;

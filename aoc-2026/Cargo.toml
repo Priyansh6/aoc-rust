@@ -5,6 +5,7 @@ edition.workspace = true
 
 [dependencies]
 aoc-lib = { path = "../aoc-lib" }
+itertools = "0.16"
 
 [lints]
 workspace = true

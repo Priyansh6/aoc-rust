@@ -89,8 +89,8 @@ pub fn k_closest_pair_indices<const N: usize>(
     points
         .iter()
         .enumerate()
-        .tuple_combinations()
-        .map(|((l_i, l_point), (r_i, r_point))| ((l_i, r_i), l_point.distance_from(r_point)))
+        .array_combinations()
+        .map(|[(l_i, l_point), (r_i, r_point)]| ((l_i, r_i), l_point.distance_from(r_point)))
         .k_smallest_relaxed_by(k, |(_, dist1), (_, dist2)| dist1.total_cmp(dist2))
         .map(|(pair, _)| pair)
 }
@@ -101,8 +101,8 @@ pub fn closest_pair_indices<const N: usize>(
     points
         .iter()
         .enumerate()
-        .tuple_combinations()
-        .map(|((l_i, l_point), (r_i, r_point))| ((l_i, r_i), l_point.distance_from(r_point)))
+        .array_combinations()
+        .map(|[(l_i, l_point), (r_i, r_point)]| ((l_i, r_i), l_point.distance_from(r_point)))
         .sorted_by(|(_, dist1), (_, dist2)| dist1.total_cmp(dist2))
         .map(|(pair, _)| pair)
 }

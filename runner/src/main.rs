@@ -2,6 +2,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use aoc_2025::AOCYear2025;
+use aoc_2026::AOCYear2026;
 use aoc_lib::year::AOCYear;
 use clap::{Parser, Subcommand};
 use ureq::Agent;
@@ -53,6 +54,7 @@ fn main() -> ExitCode {
 fn get_year(year: u32) -> Result<&'static dyn AOCYear, String> {
     match year {
         2025 => Ok(&AOCYear2025),
+        2026 => Ok(&AOCYear2026),
         y => Err(format!("Year {y} is not implemented")),
     }
 }

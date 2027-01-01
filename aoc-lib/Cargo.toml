@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-itertools = "0.14"
+itertools = "0.16"
 
 [lints]
 workspace = true
