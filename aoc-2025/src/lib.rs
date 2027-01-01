@@ -1,3 +1,9 @@
+#![expect(
+    clippy::unwrap_used,
+    clippy::panic,
+    reason = "AoC puzzle solutions panic loudly on broken input invariants"
+)]
+
 use aoc_lib::solution::run_solution;
 use aoc_lib::year::AOCYear;
 
@@ -36,6 +42,7 @@ impl AOCYear for AOCYear2025 {
             10 => run_solution(10, input, &day10::Sol),
             11 => run_solution(11, input, &day11::Sol),
             12 => run_solution(12, input, &day12::Sol),
+            #[expect(clippy::print_stderr, reason = "reports unimplemented day to stderr")]
             _ => eprintln!("Day {day} is not implemented"),
         }
     }

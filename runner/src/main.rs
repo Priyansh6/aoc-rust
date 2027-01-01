@@ -1,4 +1,5 @@
 use std::path::{Path, PathBuf};
+use std::process::ExitCode;
 
 use aoc_2025::AOCYear2025;
 use aoc_lib::year::AOCYear;
@@ -31,58 +32,71 @@ enum Command {
     },
 }
 
-fn main() {
+#[expect(
+    clippy::print_stderr,
+    reason = "CLI binary reports top-level errors to stderr"
+)]
+fn main() -> ExitCode {
     let args = Cli::parse();
-    match args.command {
+    let result = match args.command {
         Command::Run { year, day } => run(year, day),
         Command::Download { year, session } => download(year, &session),
+    };
+
+    if let Err(err) = result {
+        eprintln!("Error: {err}");
+        return ExitCode::FAILURE;
+    }
+    ExitCode::SUCCESS
+}
+
+fn get_year(year: u32) -> Result<&'static dyn AOCYear, String> {
+    match year {
+        2025 => Ok(&AOCYear2025),
+        y => Err(format!("Year {y} is not implemented")),
     }
 }
 
-fn run(year: u32, day: Option<u8>) {
-    let aoc_year: &dyn AOCYear = match year {
-        2025 => &AOCYear2025,
-        y => panic!("Year {y} is not implemented"),
-    };
+fn run(year: u32, day: Option<u8>) -> Result<(), String> {
+    let aoc_year = get_year(year)?;
 
     if let Some(day) = day {
-        if day > aoc_year.num_days() {
-            eprintln!(
-                "Day {day} is out of range for year {year} (max: {})",
+        if day == 0 || day > aoc_year.num_days() {
+            return Err(format!(
+                "Day {day} is out of range for year {year} (valid: 1..={})",
                 aoc_year.num_days()
-            );
-            std::process::exit(1);
+            ));
         }
-        let input = read_input(year, day);
+        let input = read_input(year, day)?;
         aoc_year.run_day(day, &input);
     } else {
         for day in 1..=aoc_year.num_days() {
-            let input = read_input(year, day);
+            let input = read_input(year, day)?;
             aoc_year.run_day(day, &input);
         }
     }
+    Ok(())
 }
 
-fn read_input(year: u32, day: u8) -> String {
+fn read_input(year: u32, day: u8) -> Result<String, String> {
     let path = input_path(year, day);
     let mut input = std::fs::read_to_string(&path)
-        .unwrap_or_else(|e| panic!("Could not read input file '{}': {e}", path.display()));
+        .map_err(|e| format!("Could not read input file '{}': {e}", path.display()))?;
     let trimmed_len = input.trim_end_matches('\n').len();
     input.truncate(trimmed_len);
-    input
+    Ok(input)
 }
 
-fn download(year: u32, session: &str) {
-    let num_days: u8 = match year {
-        2025 => AOCYear2025.num_days(),
-        y => {
-            eprintln!("Year {y} is not implemented");
-            std::process::exit(1);
-        }
-    };
+#[expect(
+    clippy::print_stderr,
+    reason = "CLI reports per-day download failures to stderr while continuing"
+)]
+fn download(year: u32, session: &str) -> Result<(), String> {
+    let num_days = get_year(year)?.num_days();
 
     let client = Client::new();
-    std::fs::create_dir_all(input_dir(year)).expect("Failed to create input directory");
+    std::fs::create_dir_all(input_dir(year))
+        .map_err(|e| format!("Failed to create input directory: {e}"))?;
 
     for day in 1..=num_days {
         let path = input_path(year, day);
@@ -90,30 +104,45 @@ fn download(year: u32, session: &str) {
             println!("Day {day:02}: already exists, skipping");
             continue;
         }
-        download_day(&client, session, year, day, &path);
+        if let Err(err) = download_day(&client, session, year, day, &path) {
+            eprintln!("{err}");
+        }
     }
+    Ok(())
 }
 
-fn download_day(client: &Client, session: &str, year: u32, day: u8, path: &Path) {
+fn download_day(
+    client: &Client,
+    session: &str,
+    year: u32,
+    day: u8,
+    path: &Path,
+) -> Result<(), String> {
     let url = format!("https://adventofcode.com/{year}/day/{day}/input");
-    let res = client
+    let response = client
         .get(&url)
         .header("Cookie", format!("session={session}"))
         .header(
             "User-Agent",
             "github.com/yourname/aoc-runner by you@example.com",
         )
-        .send();
+        .send()
+        .map_err(|e| format!("Day {day:02}: request error — {e}"))?;
 
-    match res {
-        Ok(r) if r.status().is_success() => {
-            let text = r.text().expect("Failed to read response body");
-            std::fs::write(path, text).expect("Failed to write input file");
-            println!("Day {day:02}: downloaded");
-        }
-        Ok(r) => eprintln!("Day {day:02}: failed with status {}", r.status()),
-        Err(e) => eprintln!("Day {day:02}: request error — {e}"),
+    if !response.status().is_success() {
+        return Err(format!(
+            "Day {day:02}: failed with status {}",
+            response.status()
+        ));
     }
+
+    let text = response
+        .text()
+        .map_err(|e| format!("Day {day:02}: failed to read response body: {e}"))?;
+    std::fs::write(path, text)
+        .map_err(|e| format!("Day {day:02}: failed to write input file: {e}"))?;
+    println!("Day {day:02}: downloaded");
+    Ok(())
 }
 
 fn input_dir(year: u32) -> PathBuf {

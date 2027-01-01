@@ -19,7 +19,13 @@ pub fn run_solution<S: Solution>(day: u8, input: &str, sol: &S) {
     println!("============== Day {day} ==============");
 
     let start = Instant::now();
-    let parsed = sol.parser().parse(input).expect("Parse failed");
+    let parsed = match sol.parser().parse(input) {
+        Ok(parsed) => parsed,
+        Err(err) => {
+            println!("Parse failed: {err}");
+            return;
+        }
+    };
     println!("Parse: {:?}", start.elapsed());
 
     let start = Instant::now();
@@ -36,11 +42,15 @@ pub fn run_solution<S: Solution>(day: u8, input: &str, sol: &S) {
 }
 
 pub fn check_part1<S: Solution>(sol: &S, input: &str, expected: &str) {
-    let parsed = sol.parser().parse(input).unwrap();
-    assert_eq!(sol.part1(&parsed).as_deref(), Some(expected));
+    assert_eq!(
+        sol.parser().parse(input).map(|parsed| sol.part1(&parsed)),
+        Ok(Some(expected.to_string()))
+    );
 }
 
 pub fn check_part2<S: Solution>(sol: &S, input: &str, expected: &str) {
-    let parsed = sol.parser().parse(input).unwrap();
-    assert_eq!(sol.part2(&parsed).as_deref(), Some(expected));
+    assert_eq!(
+        sol.parser().parse(input).map(|parsed| sol.part2(&parsed)),
+        Ok(Some(expected.to_string()))
+    );
 }

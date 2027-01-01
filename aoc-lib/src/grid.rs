@@ -42,10 +42,11 @@ impl<T> Grid<T> {
             .collect();
 
         let height = cells.len();
-        if height == 0 {
+        let Some(first_row) = cells.first() else {
             return Err("Grid cannot have height 0".to_string().into());
-        }
-        let width = cells.first().unwrap().len();
+        };
+
+        let width = first_row.len();
         if width == 0 {
             return Err("Grid cannot have width 0".to_string().into());
         }

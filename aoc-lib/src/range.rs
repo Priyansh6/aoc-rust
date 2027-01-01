@@ -1,5 +1,4 @@
 use std::cmp;
-use std::cmp::Ordering;
 use std::error::Error;
 use std::fmt::Display;
 use std::str::FromStr;
@@ -44,7 +43,7 @@ impl<T: PartialOrd> Range<T> {
     }
 
     pub fn between(a: T, b: T) -> Self {
-        if a.partial_cmp(&b).unwrap() == Ordering::Greater {
+        if a > b {
             Self { start: b, end: a }
         } else {
             Self { start: a, end: b }
