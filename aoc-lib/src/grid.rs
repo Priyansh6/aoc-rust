@@ -87,6 +87,21 @@ impl<T> Grid<T> {
     }
 
     #[must_use]
+    pub const fn offset(&self, pos: &GridPosition, dx: isize, dy: isize) -> Option<GridPosition> {
+        let Some(new_x) = pos.x.checked_add_signed(dx) else {
+            return None;
+        };
+        let Some(new_y) = pos.y.checked_add_signed(dy) else {
+            return None;
+        };
+        if new_x < self.width && new_y < self.height {
+            Some(GridPosition { x: new_x, y: new_y })
+        } else {
+            None
+        }
+    }
+
+    #[must_use]
     pub const fn below_n(&self, pos: &GridPosition, n: usize) -> Option<GridPosition> {
         let new_y = pos.y + n;
         if new_y >= self.height {
@@ -185,16 +200,9 @@ impl<T> Grid<T> {
             (1, 1),
         ];
 
-        OFFSETS.iter().filter_map(move |&(r_off, c_off)| {
-            let new_x = pos.x.checked_add_signed(c_off)?;
-            let new_y = pos.y.checked_add_signed(r_off)?;
-
-            if new_x < self.width && new_y < self.height {
-                Some(&self.cells[new_y][new_x])
-            } else {
-                None
-            }
-        })
+        OFFSETS
+            .iter()
+            .filter_map(move |&(r_off, c_off)| self.offset(&pos, c_off, r_off).map(|p| &self[p]))
     }
 }
 
