@@ -1,6 +1,6 @@
-use aoc_lib::parser::{CharParser, Parser, StrParser};
+use aoc_lib::parser::{self, CharParser, Parser, StrParser};
 use aoc_lib::solution::Solution;
-use aoc_lib::{algebra, char_match, parser};
+use aoc_lib::{algebra, char_match};
 use itertools::Itertools;
 
 pub(crate) enum Operator {

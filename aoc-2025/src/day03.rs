@@ -1,8 +1,8 @@
 use std::cmp;
 
-use aoc_lib::parser::{CharParser, Parser, StrParser};
+use aoc_lib::arithmetic;
+use aoc_lib::parser::{self, CharParser, Parser, StrParser};
 use aoc_lib::solution::Solution;
-use aoc_lib::{arithmetic, parser};
 
 fn propagate_max_and_set_next_to_zero(slice: &mut [u32], val: u32) {
     let len = slice.len();

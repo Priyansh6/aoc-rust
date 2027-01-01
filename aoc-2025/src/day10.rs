@@ -1,9 +1,9 @@
 use std::collections::HashMap;
 
 use aoc_lib::algebra::GaussianEliminationGF2Result;
-use aoc_lib::parser::{CharParser, Parser, StrParser, lsplit_once, rsplit_once};
+use aoc_lib::parser::{self, CharParser, Parser, StrParser, lsplit_once, rsplit_once};
 use aoc_lib::solution::Solution;
-use aoc_lib::{algebra, char_match, parser};
+use aoc_lib::{algebra, char_match};
 use itertools::Itertools;
 
 fn expand_schematics(schematics: &[Vec<usize>], num_indicators: usize) -> Vec<Vec<bool>> {

@@ -1,7 +1,7 @@
-use aoc_lib::parser::{Parser, StrParser};
+use aoc_lib::arithmetic;
+use aoc_lib::parser::{self, Parser, StrParser};
 use aoc_lib::range::Range;
 use aoc_lib::solution::Solution;
-use aoc_lib::{arithmetic, parser};
 use itertools::Itertools;
 
 type IdType = u64;

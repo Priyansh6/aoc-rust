@@ -1,8 +1,7 @@
 use std::collections::HashMap;
 
 use aoc_lib::graph::{Directed, Graph};
-use aoc_lib::parser;
-use aoc_lib::parser::{Parser, StrParser};
+use aoc_lib::parser::{self, Parser, StrParser};
 use aoc_lib::solution::Solution;
 
 fn construct_graph_and_index_map(

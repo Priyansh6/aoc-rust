@@ -1,6 +1,5 @@
 use aoc_lib::geometry::{self, Point3};
-use aoc_lib::parser;
-use aoc_lib::parser::{Parser, StrParser};
+use aoc_lib::parser::{self, Parser, StrParser};
 use aoc_lib::solution::Solution;
 use aoc_lib::union_find::UnionFind;
 use itertools::Itertools;

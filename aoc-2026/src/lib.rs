@@ -5,6 +5,7 @@
 // )]
 
 mod day01;
+mod day02;
 
 use aoc_lib::solution::run_solution;
 use aoc_lib::year::AOCYear;
@@ -20,6 +21,7 @@ impl AOCYear for AOCYear2026 {
     fn run_day(&self, day: u8, input: &str) {
         match day {
             1 => run_solution(1, input, &day01::Sol),
+            2 => run_solution(2, input, &day02::Sol),
             #[expect(clippy::print_stderr, reason = "reports unimplemented day to stderr")]
             _ => eprintln!("Day {day} is not implemented"),
         }

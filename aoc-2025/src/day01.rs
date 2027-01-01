@@ -1,6 +1,6 @@
-use aoc_lib::parser::{Parser, StrParser};
+use aoc_lib::char_match;
+use aoc_lib::parser::{self, Parser, StrParser};
 use aoc_lib::solution::Solution;
-use aoc_lib::{char_match, parser};
 
 const DIAL_NUMBERS: i32 = 100;
 const STARTING_NUMBER: i32 = 50;

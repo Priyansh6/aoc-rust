@@ -3,10 +3,10 @@
     reason = "shape dimensions and grid sizes fit well within u32"
 )]
 
+use aoc_lib::char_match;
 use aoc_lib::grid::{Grid, GridPosition};
-use aoc_lib::parser::{CharParser, Parser, StrParser};
+use aoc_lib::parser::{self, CharParser, Parser, StrParser};
 use aoc_lib::solution::Solution;
-use aoc_lib::{char_match, parser};
 use itertools::Itertools;
 
 pub(crate) const SHAPE_LENGTH: usize = 3;
