@@ -10,6 +10,7 @@ pub fn transpose<T>(rows: Vec<Vec<T>>) -> Vec<Vec<T>> {
         .collect()
 }
 
+#[derive(Debug)]
 pub struct GaussianEliminationGF2Result {
     pub reduced_matrix: Vec<Vec<bool>>,
     pub pivot_cols: Vec<usize>,

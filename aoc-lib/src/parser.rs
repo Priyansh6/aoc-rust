@@ -107,6 +107,7 @@ where
 /// A parser that applies a mapping function to the output of an inner parser.
 ///
 /// Constructed via [`Parser::map`].
+#[derive(Debug)]
 pub struct Map<P, F> {
     parser: P,
     f: F,
@@ -127,6 +128,7 @@ where
 /// A parser that applies a fallible mapping function to the output of an inner parser.
 ///
 /// Constructed via [`Parser::and_then`].
+#[derive(Debug)]
 pub struct AndThen<P, F> {
     parser: P,
     f: F,
@@ -147,6 +149,7 @@ where
 /// A parser that applies an inner parser to every item in a collection.
 ///
 /// Constructed via [`Parser::into_each`].
+#[derive(Debug)]
 pub struct IntoEach<P> {
     parser: P,
 }

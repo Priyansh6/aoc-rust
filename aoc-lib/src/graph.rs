@@ -1,9 +1,12 @@
 use std::collections::HashMap;
 use std::marker::PhantomData;
 
+#[derive(Debug)]
 pub struct Directed(());
+#[derive(Debug)]
 pub struct Undirected(());
 
+#[derive(Debug)]
 pub struct Graph<T, D> {
     nodes: Vec<T>,
     edges: Vec<Vec<(usize, u64)>>,

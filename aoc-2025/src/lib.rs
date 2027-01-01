@@ -14,6 +14,7 @@ mod day10;
 mod day11;
 mod day12;
 
+#[derive(Debug)]
 pub struct AOCYear2025;
 
 impl AOCYear for AOCYear2025 {

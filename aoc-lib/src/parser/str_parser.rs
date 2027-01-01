@@ -127,6 +127,7 @@ impl<P> StrParser for P where P: for<'a> Parser<&'a str> {}
 /// A `&str` parser that applies an inner [`StrParser`] to each line of the input.
 ///
 /// Constructed via [`StrParser::lines`].
+#[derive(Debug)]
 pub struct Lines<P> {
     parser: P,
 }
@@ -146,6 +147,7 @@ where
 /// [`StrParser`] to each part.
 ///
 /// Constructed via [`StrParser::split`].
+#[derive(Debug)]
 pub struct Split<P> {
     parser: P,
     separator: String,
@@ -169,6 +171,7 @@ where
 /// [`StrParser`] to each token.
 ///
 /// Constructed via [`StrParser::split_whitespace`].
+#[derive(Debug)]
 pub struct SplitWhitespace<P> {
     parser: P,
 }
@@ -191,6 +194,7 @@ where
 /// [`StrParser`] to each part, collecting results into a fixed-size array of length `N`.
 ///
 /// Constructed via [`StrParser::split_array`].
+#[derive(Debug)]
 pub struct SplitArray<P, const N: usize> {
     parser: P,
     separator: String,
@@ -224,6 +228,7 @@ where
 /// before applying an inner [`StrParser`] to the remaining content.
 ///
 /// Constructed via [`StrParser::wrapped`].
+#[derive(Debug)]
 pub struct Wrapped<P> {
     parser: P,
     open: String,

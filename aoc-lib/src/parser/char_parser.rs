@@ -58,6 +58,7 @@ impl<T, F: Fn(char) -> Result<T, ParseError>> CharParser for F {}
 /// exactly one character long.
 ///
 /// Constructed via [`CharParser::single_char`].
+#[derive(Debug)]
 pub struct SingleChar<P> {
     parser: P,
 }
@@ -91,6 +92,7 @@ where
 /// collecting the results into a `Vec`.
 ///
 /// Constructed via [`CharParser::chars`].
+#[derive(Debug)]
 pub struct Chars<P> {
     parser: P,
 }
