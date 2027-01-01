@@ -1,6 +1,6 @@
 #[must_use]
 pub const fn num_digits(n: u64) -> u32 {
-    n.ilog10() + 1
+    if n == 0 { 1 } else { n.ilog10() + 1 }
 }
 
 #[must_use]
