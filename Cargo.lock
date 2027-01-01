@@ -73,6 +73,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "aoc-2026"
+version = "0.1.0"
+dependencies = [
+ "aoc-lib",
+]
+
+[[package]]
 name = "aoc-lib"
 version = "0.1.0"
 dependencies = [

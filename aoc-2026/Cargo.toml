@@ -1,0 +1,10 @@
+[package]
+name = "aoc-2026"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aoc-lib = { path = "../aoc-lib" }
+
+[lints]
+workspace = true
